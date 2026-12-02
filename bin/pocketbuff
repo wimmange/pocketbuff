@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+# pocketbuff — maintenance CLI for the Freebuff CLI on Termux.
+set -euo pipefail
+
+POCKETBUFF_HOME="${POCKETBUFF_HOME:-$HOME/.local/share/pocketbuff}"
+COMMON="$POCKETBUFF_HOME/scripts/lib/common.sh"
+
+VERSION="0.1.0"
+
+if [ -f "$COMMON" ]; then
+  # shellcheck source=../scripts/lib/common.sh
+  . "$COMMON"
+else
+  say()  { printf '%s\n' "$*"; }
+  ok()   { printf ' ok  %s\n' "$*"; }
+  warn() { printf ' !!  %s\n' "$*" >&2; }
+  fail() { printf ' xx  %s\n' "$*" >&2; }
+  die()  { fail "$*"; exit 1; }
+  info() { printf '==>  %s\n' "$*"; }
+  on_termux() { case "${PREFIX:-}" in */com.termux/files/usr) return 0 ;; esac; [ -n "${TERMUX_VERSION:-}" ]; }
+  glibc_loader() { printf '%s\n' "${PREFIX:-/usr}/glibc/lib/ld-linux-aarch64.so.1"; }
+  FREEBUFF_BIN="${XDG_CONFIG_HOME:-$HOME/.config}/manicode/freebuff"
+  POCKETBUFF_STAMP="${XDG_CONFIG_HOME:-$HOME/.config}/manicode/.pocketbuff-stamp"
+  POCKETBUFF_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/pocketbuff"
+  binary_signature() { stat -c '%s:%Y' "$FREEBUFF_BIN" 2>/dev/null; }
+fi
+
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+
+usage() {
+  cat <<EOF
+pocketbuff $VERSION — unofficial Termux companion for the Freebuff CLI
+
+Usage: pocketbuff <command>
+
+Commands:
+  doctor [--fix]   check the install, optionally repair what it finds
+  repair           re-apply the Android patches to the runner
+  upgrade          update Freebuff and re-apply patches
+  reinstall        reinstall the package from scratch
+  uninstall        remove Pocketbuff and the patched package
+  version          print versions
+  help             this text
+
+Docs: $POCKETBUFF_HOME/docs/
+EOF
+}
+
+check() { # check <label> <ok:0|1> <hint>
+  if [ "$2" -eq 0 ]; then ok "$1"; else fail "$1"; [ -n "${3:-}" ] && printf '      %s\n' "$3"; fi
+  return "$2"
+}
+
+cmd_doctor() {
+  local fix=0 problems=0
+  [ "${1:-}" = "--fix" ] && fix=1
+
+  say "pocketbuff $VERSION"
+  say ""
+
+  if ! on_termux; then
+    fail "not running in Termux"
+    say  "      This tool only works inside Termux on Android."
+    return 1
+  fi
+  ok "Termux ($PREFIX)"
+
+  local arch; arch=$(uname -m)
+  case "$arch" in
+    aarch64|arm64|armv7l|armv8l) ok "architecture: $arch" ;;
+    *) fail "architecture: $arch (not supported)"; problems=$((problems+1)) ;;
+  esac
+
+  command -v node >/dev/null 2>&1 && ok "node $(node --version 2>/dev/null)" \
+    || { fail "node is missing" "pkg install nodejs"; problems=$((problems+1)); }
+
+  local loader; loader=$(glibc_loader)
+  [ -n "$loader" ] && [ -e "$loader" ] && ok "glibc loader" \
+    || { fail "glibc loader missing" "apt install -y glibc openssl-glibc"; problems=$((problems+1)); }
+
+  if [ -f "$FREEBUFF_BIN" ]; then
+    ok "runner present ($(du -h "$FREEBUFF_BIN" 2>/dev/null | cut -f1))"
+    local interp; interp=$(patchelf --print-interpreter "$FREEBUFF_BIN" 2>/dev/null || true)
+    if [ "$interp" = "$loader" ]; then
+      ok "runner linked against glibc"
+    else
+      fail "runner interpreter is ${interp:-unreadable}" "pocketbuff repair"
+      problems=$((problems+1))
+    fi
+    local sig want
+    sig=$(binary_signature || true)
+    want=$(head -1 "$POCKETBUFF_STAMP" 2>/dev/null || true)
+    if [ -n "$sig" ] && [ "$sig" = "$want" ]; then
+      ok "patches match the current binary"
+    else
+      fail "binary changed since last patch (likely an update)" "pocketbuff repair"
+      problems=$((problems+1))
+    fi
+  else
+    fail "runner not installed" "run: freebuff --version"
+    problems=$((problems+1))
+  fi
+
+  command -v proot >/dev/null 2>&1 && ok "proot" \
+    || { fail "proot missing (CLI may crash on CPU info)" "pkg install proot"; problems=$((problems+1)); }
+
+  if [ -r /proc/stat ]; then
+    ok "/proc/stat readable"
+  else
+    warn "/proc/stat is blocked by Android (expected on 11+); proot works around it"
+  fi
+
+  local pkgver; pkgver=$(cat "$POCKETBUFF_STATE/package-version" 2>/dev/null || echo unknown)
+  say ""
+  say "package: freebuff $pkgver"
+
+  if [ "$problems" -gt 0 ] && [ "$fix" -eq 1 ]; then
+    say ""
+    info "repairing"
+    bash "$POCKETBUFF_HOME/scripts/repair.sh" || true
+  fi
+
+  say ""
+  if [ "$problems" -eq 0 ]; then
+    ok "all checks passed"
+    return 0
+  fi
+  fail "$problems problem(s) found"
+  [ "$fix" -eq 0 ] && say "      Run 'pocketbuff doctor --fix' to attempt a repair."
+  return 1
+}
+
+cmd_repair() {
+  on_termux || die "repair only works inside Termux"
+  bash "$POCKETBUFF_HOME/scripts/repair.sh"
+}
+
+cmd_upgrade() {
+  on_termux || die "upgrade only works inside Termux"
+  info "upgrading Freebuff"
+  bash "$POCKETBUFF_HOME/scripts/bootstrap.sh" --force
+}
+
+cmd_uninstall() {
+  bash "$POCKETBUFF_HOME/scripts/uninstall.sh"
+}
+
+cmd_version() {
+  say "pocketbuff $VERSION"
+  say "freebuff  $(cat "$POCKETBUFF_STATE/package-version" 2>/dev/null || echo 'not installed')"
+  say "home      $POCKETBUFF_HOME"
+}
+
+case "${1:-help}" in
+  doctor)    shift; cmd_doctor "$@" ;;
+  repair)    shift; cmd_repair "$@" ;;
+  upgrade)   shift; cmd_upgrade "$@" ;;
+  reinstall) shift; POCKETBUFF_YES=1 cmd_upgrade "$@" ;;
+  uninstall) shift; cmd_uninstall "$@" ;;
+  version|--version|-v) cmd_version ;;
+  help|--help|-h) usage ;;
+  *) usage; exit 1 ;;
+esac
