@@ -124,4 +124,10 @@ See [NOTICE](NOTICE) for the full attribution.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0. See [LICENSE](LICENSE) for the terms, and [NOTICE](NOTICE) plus
+[COPYRIGHT](COPYRIGHT) for attribution.
+
+---
+
+© 2026 Wim Mangé. Freebuff is a trademark of Freebuff, Inc.; this is an
+unofficial community project.

@@ -1,0 +1,64 @@
+Pocketbuff — unofficial Termux setup and maintenance tooling for the Freebuff CLI
+================================================================================
+
+Copyright © 2026 Wim Mangé
+
+All rights reserved except as expressly granted by the License below.
+
+This work is licensed under the Apache License, Version 2.0. A copy of the
+license is in the LICENSE file in this repository, and at:
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+
+What this copyright covers
+--------------------------
+
+The original work in this repository: the installer, the shell and C sources,
+the documentation, and the configuration snippets. That is:
+
+    install.sh
+    bin/pocketbuff
+    scripts/           (including scripts/wrapper.c)
+    docs/
+    config/
+    test/
+    README.md  README.zh-CN.md  CHANGELOG.md  CONTRIBUTING.md  SECURITY.md
+
+It does not cover the Freebuff CLI, the Freebuff service, Termux packages, or
+proot, which remain the property of their respective owners under their own
+licenses. See NOTICE for the full list and for how this project relates to
+them.
+
+"Freebuff", "Codebuff" and "Termux" are trademarks of their respective owners.
+This project is unofficial and is not affiliated with, endorsed by, or
+supported by Freebuff, Inc. Nothing in this file grants any trademark right.
+
+
+A note on copyright versus patents
+----------------------------------
+
+These are two different legal mechanisms, and only one of them applies here.
+
+Copyright protects the expression of the work — this code, as written. It arises
+automatically when the work is created; no registration is required, and this
+file plus the notices in NOTICE and the READMEs are how the holder records it.
+The Apache-2.0 license then defines what other people may do with it.
+
+A patent protects an invention or a technical method, and it is a registered
+right: it has to be applied for at a patent office (nationally or via the PCT),
+examined, and granted, which costs money and takes years. Adding a patent notice
+to a repository does not create one, and a repository cannot grant patent rights
+it does not hold. If patent protection is genuinely required for something here,
+that is a conversation with a patent attorney, not a line in a README.
+
+For completeness: section 3 of the Apache License already contains a patent
+grant from contributors to users of the work. If you would like this project to
+say something explicit about patents beyond that, change this file deliberately
+and with advice — an invented patent claim in a public repository is worse than
+none at all.

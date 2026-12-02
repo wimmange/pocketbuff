@@ -107,4 +107,8 @@ Android 11+ 上通过）。你如果装了，欢迎[登记你的机型](docs/dev
 
 ## 许可证
 
-Apache-2.0，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+Apache-2.0，条款见 [LICENSE](LICENSE)，署名见 [NOTICE](NOTICE) 与 [COPYRIGHT](COPYRIGHT)。
+
+---
+
+© 2026 Wim Mangé。Freebuff 是 Freebuff, Inc. 的商标，本项目为社区非官方项目。

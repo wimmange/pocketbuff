@@ -6,6 +6,10 @@ All notable changes are documented here. Format follows
 
 ## [Unreleased]
 
+### Changed
+- Attribution: the copyright holder is now named Wim Mangé, recorded in the new
+  `COPYRIGHT` file, in `NOTICE`, and in both READMEs
+
 ### Planned
 - Verified device matrix (the table in `docs/devices.md` is empty at v0.1.0)
 - `pocketbuff doctor --json` for issue reports
