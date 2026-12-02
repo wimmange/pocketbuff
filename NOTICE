@@ -1,0 +1,52 @@
+Pocketbuff
+Copyright 2026 Pocketbuff contributors
+
+This product is an unofficial community tool. It is not affiliated with,
+endorsed by, or supported by Freebuff, Inc.
+
+=======================================================================
+Third-party components and prior work
+=======================================================================
+
+1. Freebuff CLI (https://github.com/CodebuffAI/freebuff)
+   Copyright Freebuff, Inc. and Codebuff contributors.
+   Licensed under the Apache License, Version 2.0.
+
+   Pocketbuff does not redistribute the Freebuff CLI. The installer downloads
+   the `freebuff` package from the public npm registry on the user's device and
+   applies local, reversible modifications so that the package's existing
+   Linux ARM runner can execute under Termux's glibc environment on Android.
+   Those modifications are:
+
+     - adding "android" to the package.json "os" field;
+     - adding an "android-arm64" entry to the package's platform target map;
+     - setting the runner binary's ELF interpreter to the glibc loader;
+     - replacing glibc *.so linker scripts in the Termux glibc package with
+       symlinks to the corresponding versioned shared objects.
+
+   The Freebuff desktop application, the hosted service, and the backend are
+   not open source and are not used, modified, or redistributed by this
+   project. Users must obtain their own Freebuff account and are bound by
+   Freebuff's Terms of Service.
+
+2. freebuff-termux (https://github.com/Hope2333/freebuff-termux)
+   The original Termux adaptation, whose documented approach to the
+   /proc/stat restriction, the patchelf interpreter change, the glibc linker
+   script fix and the C launcher design this project automates and extends.
+   Consult that repository for its own license terms.
+
+3. Termux glibc packages and proot
+   Termux packages are distributed by the Termux project under their own
+   licenses (see the package metadata in the Termux repositories). proot is
+   used as an unmodified runtime dependency, not redistributed here.
+
+4. Node.js, npm, and the npm packages installed at the user's direction
+   remain under their own licenses.
+
+=======================================================================
+Trademarks
+=======================================================================
+
+"Freebuff", "Codebuff", "Termux" and other names are trademarks of their
+respective owners. They are used here only to describe what this tool works
+with. No trademark license is granted.
