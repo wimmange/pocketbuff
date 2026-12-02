@@ -22,12 +22,13 @@ You do not need Android to work on most of this:
 ```bash
 git clone https://github.com/wimmange/pocketbuff
 cd pocketbuff
-make check          # bash -n on every script, shellcheck if present, C build
-./install.sh --dry-run
+make check              # bash -n on every script, shellcheck if present, C build
+bash ./install.sh --dry-run
 ```
 
 `--dry-run` is the main test harness: it exercises argument parsing and the
-plan without touching anything.
+plan without touching anything. (Scripts are invoked through `bash` on purpose;
+a clone does not always carry the executable bit.)
 
 Testing on a device is the real test:
 
