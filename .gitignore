@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+bin/freebuff-launcher
+scripts/.build.log
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.bak
+
+# Local test leftovers
+.tmp/
