@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Freebuff itself is broken (sign-in, models, billing, the desktop app)
+    url: https://freebuff.com
+    about: Pocketbuff only wraps the CLI. Problems with the product or your account belong to Freebuff.
+  - name: The original Termux adaptation
+    url: https://github.com/Hope2333/freebuff-termux
+    about: The project Pocketbuff's Android fixes came from. Worth reading if you want to understand the patches.

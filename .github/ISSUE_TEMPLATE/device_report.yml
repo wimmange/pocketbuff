@@ -1,0 +1,60 @@
+name: Device report
+description: Did it install? This fills in docs/devices.md, which is empty until you do.
+title: "[device] <model> / Android <version> / <result>"
+labels: ["device-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you — this is the most useful issue this project can receive.
+        One report per device is fine; duplicates from the same model are still useful.
+  - type: input
+    id: model
+    attributes:
+      label: Device model
+      placeholder: Pixel 7a, Redmi Note 12, Galaxy Tab A8…
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      description: Output of `getprop ro.build.version.release`
+      placeholder: "14"
+    validations:
+      required: true
+  - type: input
+    id: arch
+    attributes:
+      label: Architecture
+      description: Output of `uname -m`
+      placeholder: aarch64
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Installed and working
+        - Installed, but the CLI crashes
+        - Installed, but an update broke it
+        - Installer failed partway
+        - Did not try (just leaving details)
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: pocketbuff doctor output
+      description: Paste the whole thing.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Battery savers, custom ROMs, keyboard apps, other Termux tweaks that mattered.
+    validations:
+      required: false

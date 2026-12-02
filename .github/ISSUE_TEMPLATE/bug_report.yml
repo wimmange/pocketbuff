@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in the installer, launcher or `pocketbuff` is wrong.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run `pocketbuff doctor` first — it names the failing check. If the
+        problem is "it stopped working after an update", try
+        `pocketbuff repair` before filing.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The exact command and the exact output, in a code block.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: pocketbuff doctor
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `pocketbuff version` and `node --version`
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / Android
+      placeholder: Pixel 7a / Android 14 / aarch64
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This is not about ads, usage limits, or account sharing
+          required: true
+        - label: I have read docs/troubleshooting.md
+          required: true

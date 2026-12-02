@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint & dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+
+      - name: Syntax
+        run: make syntax
+
+      - name: Shellcheck
+        run: make shellcheck
+
+      - name: Build launcher
+        run: make build
+
+      - name: Installer dry run
+        run: |
+          # Outside Termux the installer must warn (dry run) and be explicit,
+          # not silently "succeed" as if it had set anything up.
+          out=$(bash ./install.sh --dry-run 2>&1)
+          echo "$out"
+          grep -qi 'not running inside Termux' <<<"$out"
+
+      - name: Smoke tests
+        run: bash test/smoke.sh
+
+      - name: Unknown flags are rejected
+        run: |
+          if bash ./install.sh --definitely-not-a-flag; then
+            echo "installer accepted an unknown flag"; exit 1
+          fi

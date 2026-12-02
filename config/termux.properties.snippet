@@ -1,0 +1,17 @@
+# Touch and small-screen settings for running the Freebuff CLI in Termux.
+#
+# This file is a snippet, not a Termux config: copy the lines you want into
+# ~/.termux/termux.properties and run `termux-reload-settings`.
+#
+# Tested on a 6.1" phone in portrait. See docs/touch.md for the reasoning.
+
+# Extra key row (Esc/Tab/Ctrl/arrows one tap away). Merge with config/termux-extra-keys.properties.
+extra-keys = [['ESC','/','-','HOME','UP','END','PGUP'],['TAB','CTRL','ALT','LEFT','DOWN','RIGHT','PGDN']]
+
+# Keep the session alive when you switch to the browser to read docs.
+# Comment this out if you are on a tight memory budget.
+# (Set by: termux-wake-lock)
+
+# Slightly smaller text fits ~100 columns in portrait, which is what the TUI
+# assumes for its side panels. Adjust to taste; the CLI reflows on resize.
+# Font size lives in the Android notification's "Style" -> "Font size".
